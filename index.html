@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Mes livres et BD</title><link rel="manifest" href="manifest.json">
+<style>
+:root{--fond:#eef1f4;--carte:#fff;--texte:#152238;--doux:#5b6678;--bleu:#1f4e9c;--jaune:#f2c230;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--fond:#111a2b;--carte:#1b263b;--texte:#eef1f4;--doux:#a5b0c2;--bleu:#7ea6e8;color-scheme:dark}}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.4 -apple-system,sans-serif;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 20px)}
+h1{font:700 1.6rem Georgia,serif;margin:0 0 12px;border-bottom:6px solid var(--jaune)}
+input,button,.btn{font:inherit;border-radius:6px;padding:10px;border:1px solid var(--doux);background:var(--carte);color:var(--texte)}
+input{width:100%;box-sizing:border-box;margin-bottom:8px}
+button{border-color:var(--bleu);color:var(--bleu);font-weight:600}
+video{width:100%;max-height:45vh;object-fit:cover;margin-top:8px}
+.livre{display:flex;gap:10px;background:var(--carte);border-left:8px solid var(--bleu);padding:8px;margin:6px 0}
+.livre img{width:48px;height:68px;object-fit:cover}
+.livre div{flex:1;min-width:0}small{display:block;color:var(--doux)}
+.barre{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+details{margin:12px 0}summary{font-weight:600;padding:6px 0}
+</style></head><body>
+<h1>Mes livres et BD</h1>
+<div class="barre"><button id="scan">Scanner un code-barres</button><button id="stop" hidden>Arrêter</button></div>
+<video id="video" playsinline muted hidden></video>
+<p id="etat" role="status"></p><div id="resultats"></div>
+<details><summary>Chercher en ligne</summary>
+<input id="titre" placeholder="Titre"><input id="auteur" placeholder="Auteur"><input id="editeur" placeholder="Éditeur"><input id="isbn" placeholder="ou ISBN" inputmode="numeric">
+<div class="barre"><button id="chercher">Chercher</button><button id="manuel">Ajouter à la main</button></div></details>
+<input id="filtre" type="search" placeholder="Chercher dans ma bibliothèque">
+<small id="total"></small><div id="liste"></div>
+<div class="barre"><button id="exporter">Exporter la sauvegarde</button><label class="btn">Restaurer<input id="importer" type="file" accept=".json" hidden></label></div>
+<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script src="app.js"></script>
+</body></html>
